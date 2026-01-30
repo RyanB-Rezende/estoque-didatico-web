@@ -1,0 +1,18 @@
+{
+  "files": {
+    "main.css": "/estoque-didatico-web/static/css/main.31fafd2f.css",
+    "main.js": "/estoque-didatico-web/static/js/main.8cee734d.js",
+    "static/js/453.d58f2646.chunk.js": "/estoque-didatico-web/static/js/453.d58f2646.chunk.js",
+    "static/media/bootstrap-icons.woff?": "/estoque-didatico-web/static/media/bootstrap-icons.1295669cd4e305c97f2c.woff",
+    "static/media/bootstrap-icons.woff2?": "/estoque-didatico-web/static/media/bootstrap-icons.92ea18a81d737146ff04.woff2",
+    "static/media/senac.png": "/estoque-didatico-web/static/media/senac.d69ae76106eceaea4a67.png",
+    "index.html": "/estoque-didatico-web/index.html",
+    "main.31fafd2f.css.map": "/estoque-didatico-web/static/css/main.31fafd2f.css.map",
+    "main.8cee734d.js.map": "/estoque-didatico-web/static/js/main.8cee734d.js.map",
+    "453.d58f2646.chunk.js.map": "/estoque-didatico-web/static/js/453.d58f2646.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.31fafd2f.css",
+    "static/js/main.8cee734d.js"
+  ]
+}
