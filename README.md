@@ -1,186 +1,205 @@
+<div align="center">
 
-## 🎯 Objetivo Pedagógico
-Mostrar como construir uma aplicação CRUD enxuta (login + produtos) priorizando:
-1. Código legível antes de “otimizações”.
-2. Testes mínimos realmente úteis (evitar over-testing).
-3. Responsabilidade clara por camada (componentes, serviços, integração).
-4. UX básica: feedback (toast), confirmação, paginação simples.
+# 📦 Sistema de Estoque Didático
+
+Aplicação web para gerenciamento de materiais, usuários, cursos, turmas e movimentações de estoque em um ambiente educacional.
+
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=000)
+![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=for-the-badge&logo=supabase&logoColor=fff)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=fff)
+
+</div>
 
 ---
 
-## 🗂 Estrutura de Pastas (simplificada)
-```
+## 📖 Sobre o projeto
+
+O **Sistema de Estoque Didático** foi desenvolvido para organizar o controle de materiais utilizados em cursos e turmas.
+
+A aplicação reúne autenticação, controle de acesso por perfil, cadastro de produtos, movimentações de estoque, usuários, cursos, turmas, solicitações e notificações.
+
+O projeto possui finalidade acadêmica e demonstrativa, sendo mantido como parte do meu portfólio profissional.
+
+---
+
+## ✨ Principais funcionalidades
+
+### 🔐 Autenticação e permissões
+
+- Login e encerramento de sessão;
+- proteção das páginas internas;
+- diferenciação entre perfis administrativos e instrutores;
+- restrição de rotas conforme a permissão do usuário.
+
+### 📦 Produtos e estoque
+
+- Cadastro, edição e listagem de produtos;
+- controle de quantidade e saldo;
+- registro de entradas e saídas;
+- consulta ao histórico de movimentações;
+- organização por código, medida e local de armazenamento.
+
+### 👥 Usuários
+
+- Cadastro de usuários;
+- listagem e edição de dados;
+- controle de acesso administrativo.
+
+### 📚 Cursos e turmas
+
+- Cadastro e edição de cursos;
+- gerenciamento de turmas;
+- organização dos materiais utilizados no ambiente educacional.
+
+### 👨‍🏫 Área do instrutor
+
+- Consulta de progresso;
+- envio e acompanhamento de solicitações;
+- acesso às funcionalidades permitidas para o perfil.
+
+### 🔔 Notificações
+
+- Central de notificações;
+- contador de avisos não lidos;
+- atualização periódica das notificações.
+
+### 🧪 Testes
+
+- Testes de componentes e serviços;
+- validação dos principais fluxos de autenticação e produtos;
+- uso de mocks para isolar integrações externas.
+
+---
+
+## 🛠️ Tecnologias utilizadas
+
+- **React 19**
+- **JavaScript**
+- **React Router**
+- **Supabase**
+- **Bootstrap 5**
+- **Bootstrap Icons**
+- **React Icons**
+- **Jest**
+- **React Testing Library**
+- **Git e GitHub**
+
+---
+
+## 🗂️ Estrutura principal
+
+```text
 src/
-	components/
-		auth/Login.js           -> Tela de autenticação simples
-		CadastroProduto.js      -> Formulário de novo produto (modal reutilizável)
-		ProdutoList.js          -> Listagem, paginação, remoção, criação
-		ConfirmDialog.js        -> Diálogo genérico de confirmação
-	services/
-		supabase.js             -> Instância/config Supabase
-		authService.js          -> Login/logout (mock / supabase adaptável)
-		produtosService.js      -> CRUD + utilidades (cálculo saldo, medidas)
-	tests/                    -> Testes focados em cenários essenciais
+├── components/
+│   ├── common/
+│   ├── cursos/
+│   ├── home/
+│   ├── instrutor/
+│   ├── login/
+│   ├── movimentacao/
+│   ├── notify/
+│   ├── produtos/
+│   ├── turma/
+│   └── usuario/
+├── routes/
+├── services/
+├── tests/
+├── App.js
+└── index.js
 ```
 
 ---
 
-## 🔐 Fluxo de Autenticação
-Componente: `Login`.
-Principais pontos:
-- Campos controlados (email, senha).
-- Botão “mostrar/ocultar senha” (ícone troca: olho-fechado quando oculto).
-- Validação só de obrigatoriedade (didático). 
-- Em sucesso chama `login(email, senha)` em `authService` e sobe sessão via `onSuccess`.
+## 🚀 Executando o projeto
 
-Por que simples? Para focar em fluxo principal antes de lidar com recuperação de sessão, refresh token etc.
+### Pré-requisitos
 
----
+- Node.js 18 ou superior;
+- npm;
+- Git.
 
-## 📄 Produtos – Regras Principais
-Componente central: `ProdutoList`.
+### Instalação
 
-Inclui:
-- Carregamento inicial de produtos (`getProdutos`).
-- Paginação client-side com página atual preservada ao adicionar.
-- Botão “Adicionar” abre `CadastroProduto` em overlay.
-- Remoção protegida por `ConfirmDialog` (prevenção de erro humano).
-- Toast verde ao cadastrar, vermelho ao remover.
-- Nomes de medidas resolvidos (`getMedidas`) e mapeados (id → texto).
-
-Decisão didática: manter paginação minimal (setas + indicador “página / total”) em vez de componente complexo.
-
----
-
-## 📝 Cadastro de Produto
-Componente: `CadastroProduto`.
-
-Características:
-- Todos os campos obrigatórios: nome, medida, local, código, data de entrada, quantidade.
-- Validação síncrona simples (objetivo educativo).
-- Conversão de quantidade para inteiro; saldo calculado no serviço (entrada - saída).
-- Carrega lista de medidas de forma assíncrona (exemplo de efeito + loading).
-- Em sucesso: chama `addProduto` → retorna objeto criado → dispara `onSubmit` (pais atualizam lista).
-
----
-
-## 🧩 Diálogo de Confirmação
-Componente: `ConfirmDialog`.
-Ensina:
-- Reuso de UI (genérico: título, mensagem, labels, callbacks).
-- Acessibilidade: `role="dialog"`, `aria-modal`, `aria-labelledby`.
-- Overlay centralizado com bloqueio de fundo.
-
-Usado antes de deletar produto evitando remoções acidentais.
-
----
-
-## 🔔 Feedback ao Usuário (Toast)
-Implementado manualmente (sem lib externa) para reforçar:
-- Simplicidade: apenas estado local + `setTimeout` para esconder.
-- Variantes: success (verde), danger (vermelho).
-- Acessibilidade: `role="status"` + `aria-live="polite"`.
-
----
-
-## 🧪 Estratégia de Testes (Filosofia “Mínimo Útil”)
-Evitar testes redundantes que só confirmam detalhes de implementação. Mantemos apenas o que garante fluxo de valor:
-
-| Área | Cenários Testados |
-|------|--------------------|
-| Login | Render básico, validação obrigatória, sucesso login, toggle senha |
-| CadastroProduto | Render campos, submit válido, valida obrigatórios |
-| ProdutoList | Lista vazia, listagem, remoção com confirmação + toast, paginação, refresh pós criação |
-| ConfirmDialog | Fluxo cancelar vs confirmar (integração) |
-| authService | Login sucesso, login falha, logout limpa sessão |
-| produtosService | getProdutos, addProduto calcula saldo, propagação de erro |
-
-Princípios aplicados:
-- Testar comportamentos observáveis (ex: item aparece / some) e não estados internos.
-- Evitar snapshot irrelevante.
-- Isolar efeitos externos com mocks (Supabase / serviços).
-- Remover warnings de act (wrap + mock). 
-
-Por que não mais testes? A meta aqui é ensinar seleção crítica, não inflar cobertura artificial.
-
----
-
-## 🔌 Serviços
-`authService.js`
-- Funções: `login(email, senha)`, `logout()`, estado de sessão simples (mockável / adaptável a Supabase real).
-
-`produtosService.js`
-- Funções: `getProdutos`, `getProdutoById`, `addProduto`, `updateProduto`, `deleteProduto`, `getMedidas`.
-- Cálculo de `saldo` centralizado (consistência).
-- Sanitização de entrada (parse numérico). 
-
-`supabase.js`
-- Ponto único de import (facilita trocar backend / mock).
-
----
-
-## 🔄 Fluxos Principais
-Login → Carrega `ProdutoList` → Usuário:
-1. Visualiza produtos paginados.
-2. Cadastra novo produto → lista faz refresh mantendo página.
-3. Remove produto → confirmação → toast de remoção.
-
----
-
-## ♻️ Decisões de Arquitetura
-- Sem Redux / Context ainda: complexidade desnecessária para o escopo atual.
-- Estado local suficiente (didático + direto).
-- Paginação client-side (dados modestos). Escalável depois para server-side se volume crescer.
-- Componentes desacoplados por props (ex: `onSubmit`, `onCancel`).
-
----
-
-## 🚀 Como Rodar
-Pré-requisitos: Node 18+.
-
-Instalar dependências:
-```
+```bash
+git clone https://github.com/RyanB-Rezende/estoque-didatico-web.git
+cd estoque-didatico-web
 npm install
-```
-
-Rodar em desenvolvimento:
-```
 npm start
 ```
 
-Executar testes (uma vez):
+A aplicação será iniciada em:
+
+```text
+http://localhost:3000
 ```
+
+### Testes
+
+```bash
 npm test -- --watchAll=false
 ```
 
-Build de produção:
-```
+### Build de produção
+
+```bash
 npm run build
 ```
 
 ---
 
-## 🧭 Próximos Passos (Sugestões Didáticas)
-- Adicionar edição de produto.
-- Filtro / busca textual.
-- Persistir sessão de login (localStorage + restore em `App`).
-- Loading skeleton para tabela.
-- Teste e2e (ex: Playwright) cobrindo fluxo completo.
+## ⚠️ Configuração do Supabase
+
+Este projeto depende de uma estrutura de banco de dados criada no Supabase durante o desenvolvimento acadêmico.
+
+Para executar uma cópia independente, é necessário criar uma instância própria e adaptar as tabelas, políticas de acesso e credenciais utilizadas pela aplicação.
+
+A inclusão de variáveis de ambiente, scripts SQL e dados demonstrativos está planejada como melhoria futura.
 
 ---
 
-## ✅ Resumo do que se Aprendeu
-- Separar “o que faz” (serviço) de “como mostra” (componente).
-- Escolher testes que protegem fluxo, não detalhes triviais.
-- Fornecer feedback imediato (toast) aumenta clareza do usuário.
-- Confirmar ações destrutivas é UX fundamental.
-- Começar simples → evoluir depois (progressive enhancement real, não teórico).
+## 📌 Status
+
+**Projeto acadêmico concluído e mantido para demonstração de portfólio.**
+
+O repositório apresenta conceitos como:
+
+- autenticação;
+- controle de acesso por perfil;
+- operações CRUD;
+- integração com banco de dados;
+- componentização;
+- roteamento;
+- organização por serviços;
+- testes automatizados;
+- feedback visual e tratamento de ações do usuário.
 
 ---
 
-## 📄 Licença
-Uso educacional. Adapte livremente conforme necessidade institucional.
+## 🔮 Melhorias planejadas
+
+- Externalizar a configuração do Supabase para variáveis de ambiente;
+- adicionar scripts de criação do banco de dados;
+- incluir dados fictícios para demonstração;
+- publicar uma versão acessível para testes;
+- adicionar imagens e GIFs das principais telas;
+- ampliar os testes automatizados;
+- melhorar a responsividade em dispositivos móveis.
 
 ---
 
-Feito com foco didático. Aprenda, adapte e siga em frente. 💡
+## 👨‍💻 Autor
+
+Desenvolvido por **Ryan Belchior Rezende**.
+
+- [GitHub](https://github.com/RyanB-Rezende)
+- [LinkedIn](https://www.linkedin.com/in/ryan-belchior-rezende/)
+- E-mail: `ryan.b.rezende@gmail.com`
+
+---
+
+<div align="center">
+
+Desenvolvido com React, Supabase e bastante café. ☕💻
+
+</div>
