@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/supabase.js';
+import { supabase } from '../supabase/supabaseClient';
 import { getProdutoById, updateProduto } from '../produtos/produtosService';
 
 // Table name constant (single source of truth)

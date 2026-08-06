@@ -6,10 +6,10 @@
  */
 
 import { getProdutos, addProduto, updateProduto, getProdutoById, deleteProduto, getMedidas } from '../../services/produtos/produtosService';
-import { supabase } from '../../services/supabase/supabase';
+import { supabase } from '../../services/supabase/supabaseClient';
 
 // Mock simples do Supabase
-jest.mock('../../services/supabase/supabase', () => ({
+jest.mock('../../services/supabase/supabaseClient', () => ({
   supabase: { from: jest.fn() }
 }));
 

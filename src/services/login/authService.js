@@ -5,7 +5,7 @@
 //  - getSession()
 //  - isAuthenticated()
 
-import { supabase } from '../supabase/supabase.js';
+import { supabase } from '../supabase/supabaseClient';
 import bcrypt from 'bcryptjs';
 
 const STORAGE_KEY = 'auth_session';

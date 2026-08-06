@@ -9,7 +9,7 @@ beforeAll(()=>{ console.error = (...a)=>{ if(typeof a[0]==='string' && a[0].incl
 afterAll(()=>{ console.error = originalError; });
 
 // Mock supabase para medidas
-jest.mock('../../services/supabase/supabase', () => ({
+jest.mock('../../services/supabase/supabaseClient', () => ({
   supabase: { from: () => ({ select: () => ({ order: () => Promise.resolve({ data: [ { id_medida: 1, medida: 'Unidade' } ], error: null }) }) }) }
 }));
 

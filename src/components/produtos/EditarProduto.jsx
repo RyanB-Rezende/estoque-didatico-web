@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { supabase } from '../../services/supabase/supabase';
+import { supabase } from '../../services/supabase/supabaseClient';
 import { getProdutoById, updateProduto } from '../../services/produtos/produtosService';
 
 /**

@@ -1,4 +1,4 @@
-import { supabase } from '../supabase/supabase.js';
+import { supabase } from '../supabase/supabaseClient';
 
 // Serviço de cursos - implementação mínima para atender testes TDD
 export const addCurso = async (curso) => {

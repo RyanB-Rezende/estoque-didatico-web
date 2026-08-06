@@ -14,7 +14,7 @@ beforeAll(() => {
 afterAll(() => { console.error = originalError; });
 
 // Mock mínimo para carregar medidas (sem foco em lógica interna)
-jest.mock('../../services/supabase/supabase', () => ({
+jest.mock('../../services/supabase/supabaseClient', () => ({
 	supabase: { from: () => ({ select: () => ({ order: () => Promise.resolve({ data: [ { id_medida: 1, medida: 'Unidade' } ], error: null }) }) }) }
 }));
 

@@ -1,7 +1,7 @@
 import { addCurso, getCursos, updateCurso, deleteCurso } from '../../services/cursos/cursosService';
-import { supabase } from '../../services/supabase/supabase';
+import { supabase } from '../../services/supabase/supabaseClient';
 
-jest.mock('../../services/supabase/supabase', () => ({
+jest.mock('../../services/supabase/supabaseClient', () => ({
   supabase: { from: jest.fn() }
 }));
 
